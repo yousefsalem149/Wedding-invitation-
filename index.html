@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>دعوة زفاف | سامح & فاطمة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #f4ebe1;
+      --bg-card: rgba(255, 250, 244, 0.94);
+      --gold: #c69c53;
+      --gold-dark: #8c6a32;
+      --sage: #6b7b66;
+      --text-main: #4a3728;
+      --text-soft: #6e5a49;
+      --shadow: 0 12px 32px rgba(74, 55, 40, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: #e9dccd;
+      color: var(--text-main);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* شاشة الظرف قبل الفتح باستخدام صورتك 48403.jpg */
+    #envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #e9dfd3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.85s ease, visibility 0.85s ease, transform 0.85s ease;
+    }
+
+    #envelope-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .envelope-image-wrap {
+      position: relative;
+      width: min(100vw, 440px);
+      height: 100vh;
+      background: url('48403.jpg') center center / cover no-repeat;
+      box-shadow: 0 0 40px rgba(60, 40, 20, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .envelope-image-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 250, 244, 0.08);
+      pointer-events: none;
+    }
+
+    .envelope-header-text {
+      position: absolute;
+      top: 10%;
+      z-index: 4;
+      text-align: center;
+      font-family: 'Amiri', serif;
+      color: #4a3728;
+      background: rgba(255, 250, 244, 0.78);
+      backdrop-filter: blur(4px);
+      padding: 10px 26px;
+      border-radius: 99px;
+      border: 1px solid rgba(198, 156, 83, 0.45);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+
+    .envelope-header-text h1 {
+      font-size: 1.8rem;
+      line-height: 1.2;
+    }
+
+    .envelope-header-text p {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.85rem;
+      color: var(--sage);
+      margin-top: 2px;
+      font-weight: 700;
+    }
+
+    /* الختم الشمعي في منتصف الظرف ومكتوب عليه بسم الله الرحمن الرحيم */
+    #wax-seal-btn {
+      position: relative;
+      z-index: 6;
+      width: 152px;
+      height: 152px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 248, 232, 0.9);
+      cursor: pointer;
+      background: radial-gradient(circle at 32% 30%, #f7efe2 0%, #e4d4bd 58%, #ccb594 100%);
+      box-shadow:
+        0 10px 26px rgba(66, 50, 32, 0.34),
+        inset 0 3px 10px rgba(255, 255, 255, 0.85),
+        inset 0 -5px 12px rgba(130, 104, 72, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #5b4328;
+      font-family: 'Amiri', serif;
+      font-weight: 700;
+      font-size: 1.22rem;
+      line-height: 1.45;
+      padding: 14px;
+      transition: transform 0.25s ease, opacity 0.35s ease;
+    }
+
+    #wax-seal-btn::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(130, 104, 72, 0.45);
+    }
+
+    #wax-seal-btn:active { transform: scale(0.93); }
+
+    #wax-seal-btn.breaking {
+      transform: scale(1.22);
+      opacity: 0;
+    }
+
+    .tap-hint {
+      position: absolute;
+      top: calc(50% + 96px);
+      z-index: 5;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #4a3728;
+      background: rgba(255, 250, 244, 0.86);
+      padding: 5px 16px;
+      border-radius: 99px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      animation: pulseHint 1.8s infinite;
+    }
+
+    @keyframes pulseHint {
+      0%, 100% { opacity: 0.8; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-4px); }
+    }
+
+    /* الحاوية الرئيسية للدعوة */
+    .phone-frame {
+      max-width: 440px;
+      margin: 0 auto;
+      background: var(--bg-cream);
+      min-height: 100vh;
+      box-shadow: 0 0 40px rgba(0,0,0,0.14);
+      padding-bottom: 92px;
+      position: relative;
+    }
+
+    /* خلفية الدعوة باستخدام صورتك 48401.jpg */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      text-align: center;
+      padding: 135px 28px 48px;
+      background: url('48401.jpg') center top / cover no-repeat;
+      overflow: hidden;
+    }
+
+    /* طبقة خفيفة لوضوح النص داخل القوس الأبيض */
+    .hero-arch-content {
+      position: relative;
+      z-index: 2;
+      max-width: 280px;
+      margin-top: 24px;
+      color: #4a3728;
+    }
+
+    .hero-top-label {
+      font-family: 'Amiri', serif;
+      font-size: 1.5rem;
+      color: var(--sage);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .hero-names {
+      font-family: 'Amiri', serif;
+      font-size: 3.1rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #4a3728;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.8);
+    }
+
+    .hero-names span {
+      display: block;
+      font-size: 1.8rem;
+      color: var(--gold-dark);
+      margin: -4px 0;
+    }
+
+    .hero-date-pill {
+      display: inline-block;
+      margin-top: 14px;
+      background: rgba(255, 250, 244, 0.85);
+      border: 1px solid rgba(198, 156, 83, 0.55);
+      padding: 6px 18px;
+      border-radius: 99px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #5b4328;
+    }
+
+    .hero-venue {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--sage);
+    }
+
+    /* الأقسام */
+    section {
+      padding: 22px 18px;
+      position: relative;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 22px;
+      padding: 24px 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(198, 156, 83, 0.28);
+      text-align: center;
+    }
+
+    .section-eyebrow {
+      font-size: 0.82rem;
+      color: var(--sage);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-family: 'Amiri', serif;
+      font-size: 1.9rem;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 12px auto;
+      color: var(--gold);
+    }
+
+    .divider::before, .divider::after {
+      content: "";
+      height: 1px;
+      width: 56px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .verse-text {
+      font-family: 'Amiri', serif;
+      font-size: 1.25rem;
+      line-height: 2;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .invite-note {
+      font-size: 0.94rem;
+      line-height: 1.85;
+      color: var(--text-soft);
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .count-box {
+      background: #fff;
+      border: 1px solid rgba(198, 156, 83, 0.35);
+      border-radius: 14px;
+      padding: 12px 4px;
+    }
+
+    .count-num {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+    }
+
+    .count-label {
+      font-size: 0.75rem;
+      color: var(--text-soft);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 99px;
+      border: none;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #c69c53, #9b7432);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(155, 116, 50, 0.28);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(100%, 440px);
+      background: rgba(255, 250, 244, 0.95);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(198, 156, 83, 0.28);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 6px calc(10px + env(safe-area-inset-bottom));
+      z-index: 100;
+    }
+
+    .bottom-nav a {
+      text-decoration: none;
+      color: var(--text-soft);
+      font-size: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-weight: 700;
+    }
+
+    #music-toggle {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 120;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(198, 156, 83, 0.55);
+      background: rgba(255, 250, 244, 0.92);
+      color: var(--gold-dark);
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ملف الزفة -->
+  <audio id="weddingAudio" src="zaffa.mp3" preload="auto" loop></audio>
+  <button id="music-toggle" type="button" title="تشغيل / إيقاف الصوت">🔊</button>
+
+  <!-- شاشة الظرف قبل الفتح -->
+  <div id="envelope-overlay">
+    <div class="envelope-image-wrap">
+      <div class="envelope-header-text">
+        <h1>دعوة زفاف</h1>
+        <p>سامح &amp; فاطمة</p>
+      </div>
+
+      <button id="wax-seal-btn" type="button">
+        بسم الله<br>الرحمن الرحيم
+      </button>
+
+      <div class="tap-hint">اضغط على الختم لفتح الدعوة</div>
+    </div>
+  </div>
+
+  <!-- محتوى الدعوة -->
+  <main class="phone-frame">
+
+    <!-- الواجهة الرئيسية بالخلفية المرفقة -->
+    <header class="hero" id="top">
+      <div class="hero-arch-content">
+        <div class="hero-top-label">دعوة زفاف</div>
+        <h2 class="hero-names">سامح<span>&amp;</span>فاطمة</h2>
+        <div class="hero-date-pill">الجمعة • 1 / 1 / 2027</div>
+        <div class="hero-venue">قاعة شهرزاد</div>
+      </div>
+    </header>
+
+    <!-- الآية الكريمة -->
+    <section id="verse">
+      <div class="card">
+        <div class="divider">❖</div>
+        <p class="verse-text">
+          ﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ ﴾
+        </p>
+        <p class="invite-note">
+          نتشرف بدعوتكم لمشاركتنا فرحتنا الكبرى وحضور حفل زفافنا.
+        </p>
+        <div class="divider">❖</div>
+      </div>
+    </section>
+
+    <!-- العداد التنازلي -->
+    <section id="date">
+      <div class="card">
+        <div class="section-eyebrow">العد التنازلي</div>
+        <h3 class="section-title">1 يناير 2027</h3>
+        <div class="countdown-grid">
+          <div class="count-box"><div class="count-num" id="days">00</div><div class="count-label">يوم</div></div>
+          <div class="count-box"><div class="count-num" id="hours">00</div><div class="count-label">ساعة</div></div>
+          <div class="count-box"><div class="count-num" id="minutes">00</div><div class="count-label">دقيقة</div></div>
+          <div class="count-box"><div class="count-num" id="seconds">00</div><div class="count-label">ثانية</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- موقع القاعة -->
+    <section id="location">
+      <div class="card">
+        <div class="section-eyebrow">مكان الاحتفال</div>
+        <h3 class="section-title">قاعة شهرزاد</h3>
+        <p class="invite-note" style="margin-bottom: 16px;">يسعدنا استقبالكم ومشاركتنا أجمل ليالي العمر</p>
+        <a class="btn btn-gold" href="https://maps.app.goo.gl/x9mnsgJQBKy8U9pY7?g_st=aw" target="_blank" rel="noopener">
+          📍 فتح الموقع على خرائط Google
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="#top"><span>⌂</span>الرئيسية</a>
+    <a href="#verse"><span>❖</span>الدعوة</a>
+    <a href="#date"><span>📅</span>الموعد</a>
+    <a href="#location"><span>📍</span>الموقع</a>
+  </nav>
+
+  <script>
+    const waxBtn = document.getElementById('wax-seal-btn');
+    const overlay = document.getElementById('envelope-overlay');
+    const audio = document.getElementById('weddingAudio');
+    const musicToggle = document.getElementById('music-toggle');
+
+    waxBtn.addEventListener('click', async () => {
+      waxBtn.classList.add('breaking');
+      try {
+        audio.currentTime = 0;
+        await audio.play();
+        musicToggle.style.display = 'flex';
+        musicToggle.textContent = '🔊';
+      } catch (e) {
+        musicToggle.style.display = 'flex';
+        musicToggle.textContent = '🔇';
+      }
+      setTimeout(() => {
+        overlay.classList.add('opened');
+      }, 350);
+    });
+
+    musicToggle.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play();
+        musicToggle.textContent = '🔊';
+      } else {
+        audio.pause();
+        musicToggle.textContent = '🔇';
+      }
+    });
+
+    const targetDate = new Date('2027-01-01T19:00:00').getTime();
+    function updateCountdown() {
+      const diff = Math.max(0, targetDate - Date.now());
+      document.getElementById('days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>

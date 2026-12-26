@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>دعوة زفاف | سامح & فاطمة</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #f5eee5;
+  --gold: #b8955b;
+  --ink: #594631;
+  --sage: #71806b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: #eee4d8;
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* شاشة الظرف */
+#envelope {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #eee4d8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .9s ease, visibility .9s ease, transform .9s ease;
+}
+
+#envelope.hide {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.035);
+  pointer-events: none;
+}
+
+.envelope-art {
+  height: 100vh;
+  height: 100dvh;
+  width: min(100vw, 500px);
+  position: relative;
+  background: url('envelope.jpg') center center / 100% 100% no-repeat;
+  box-shadow: 0 0 35px #4a38251c;
+}
+
+/* ختم بسم الله */
+.seal-button {
+  position: absolute;
+  left: 52.7%;
+  top: 54.1%;
+  transform: translate(-50%, -50%);
+  width: clamp(116px, 34vw, 158px);
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #65513a;
+  font-family: 'Amiri', serif;
+  font-size: clamp(17px, 5vw, 23px);
+  font-weight: 700;
+  line-height: 1.45;
+  padding: 15px;
+  cursor: pointer;
+  text-shadow: 0 1px 1px #fff9;
+  z-index: 2;
+}
+
+.tap-hint {
+  position: absolute;
+  top: calc(54.1% + clamp(78px, 19vw, 91px));
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: #fffaf0dc;
+  color: #665239;
+  padding: 7px 17px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 3px 14px #4a38251c;
+  animation: pulse 1.7s infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: .62;
+    transform: translate(-50%, -4px);
+  }
+}
+
+/* الدعوة المفتوحة */
+#invitation {
+  width: min(100%, 500px);
+  margin: auto;
+  background: var(--cream);
+  min-height: 100vh;
+  padding-bottom: 85px;
+  box-shadow: 0 0 35px #4a38251c;
+}
+
+.hero {
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  background: url('opened-invitation.jpg') center center / cover no-repeat;
+  padding: 10vh 22px 30vh;
+}
+
+.hero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #fff3 0%, transparent 42%, #fff1 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 310px);
+  margin: 0 auto;
+  transform: translateY(-2vh);
+  color: #594631;
+}
+
+.eyebrow {
+  font-family: 'Amiri', serif;
+  font-size: 29px;
+  color: #78836d;
+  margin-bottom: 7px;
+}
+
+.names {
+  font-family: 'Amiri', serif;
+  font-size: clamp(48px, 13vw, 66px);
+  line-height: 1.12;
+  font-weight: 700;
+  text-shadow: 0 1px 2px #fff9;
+}
+
+.names span {
+  display: block;
+  font-size: 31px;
+  color: var(--gold);
+  line-height: 1.25;
+}
+
+.date-pill {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 7px 20px;
+  border: 1px solid #b8955b9c;
+  border-radius: 30px;
+  background: #fffaf0d9;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.venue {
+  margin-top: 10px;
+  color: #71806b;
+  font-weight: 700;
+  font-size: 17px;
+}
+
+/* الأقسام */
+section {
+  padding: 17px 16px;
+}
+
+.card {
+  background: #fffaf2ed;
+  border: 1px solid #b8955b55;
+  border-radius: 22px;
+  padding: 23px 17px;
+  text-align: center;
+  box-shadow: 0 10px 28px #59463118;
+}
+
+.divider {
+  color: var(--gold);
+  margin: 5px auto 13px;
+  font-size: 19px;
+}
+
+.verse {
+  font-family: 'Amiri', serif;
+  font-size: 21px;
+  line-height: 2;
+  color: #594631;
+}
+
+.note {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #75624f;
+  margin-top: 10px;
+}
+
+.kicker {
+  color: var(--sage);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.section-title {
+  font-family: 'Amiri', serif;
+  font-size: 29px;
+  margin: 3px 0 14px;
+}
+
+/* العداد */
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+
+.count-box {
+  background: #fff;
+  border: 1px solid #b8955b55;
+  border-radius: 13px;
+  padding: 12px 3px;
+}
+
+.count-num {
+  font-size: 25px;
+  color: #8c6a3b;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.count-label {
+  font-size: 12px;
+  color: #75624f;
+}
+
+/* الأزرار */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 14px 17px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #c6a46e, #98733e);
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  margin-top: 15px;
+}
+
+/* القائمة السفلية */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, 500px);
+  display: flex;
+  justify-content: space-around;
+  z-index: 20;
+  background: #fffaf2ed;
+  backdrop-filter: blur(10px);
+  border-top: 1px solid #b8955b55;
+  padding: 10px 5px calc(10px + env(safe-area-inset-bottom));
+}
+
+.bottom-nav a {
+  text-decoration: none;
+  color: #75624f;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* زر الموسيقى */
+#music-toggle {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 30;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #b8955b88;
+  border-radius: 50%;
+  background: #fffaf0e8;
+  color: #80633c;
+  font-size: 18px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 12px #0002;
+}
+
+@media(min-width: 501px) {
+  .envelope-art {
+    height: min(100vh, 900px);
+  }
+
+  .hero {
+    min-height: 900px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="weddingAudio" src="zaffa.mp3" preload="auto" loop playsinline></audio>
+
+<button id="music-toggle" aria-label="تشغيل أو إيقاف الموسيقى">
+  🔊
+</button>
+
+<!-- الظرف -->
+<div id="envelope">
+  <div class="envelope-art">
+
+    <button class="seal-button" id="openInvitation" type="button">
+      بسم الله<br>الرحمن الرحيم
+    </button>
+
+    <div class="tap-hint">
+      اضغط على الختم لفتح الدعوة
+    </div>
+
+  </div>
+</div>
+
+<!-- محتوى الدعوة -->
+<main id="invitation">
+
+  <header class="hero" id="top">
+    <div class="hero-content">
+
+      <div class="eyebrow">دعوة زفاف</div>
+
+      <h1 class="names">
+        سامح
+        <span>&amp;</span>
+        فاطمة
+      </h1>
+
+      <div class="date-pill">
+        الجمعة • 1 / 1 / 2027
+      </div>
+
+      <div class="venue">
+        قاعة شهرزاد
+      </div>
+
+    </div>
+  </header>
+
+  <!-- الآية الكريمة -->
+  <section id="verse">
+    <div class="card">
+
+      <div class="divider">❖</div>
+
+      <p class="verse">
+        ﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ ﴾
+      </p>
+
+      <p class="note">
+        نتشرف بدعوتكم لمشاركتنا فرحتنا الكبرى وحضور حفل زفافنا.
+      </p>
+
+      <div class="divider">❖</div>
+
+    </div>
+  </section>
+
+  <!-- العد التنازلي -->
+  <section id="date">
+    <div class="card">
+
+      <div class="kicker">العد التنازلي</div>
+
+      <h2 class="section-title">
+        1 يناير 2027
+      </h2>
+
+      <div class="countdown">
+
+        <div class="count-box">
+          <div class="count-num" id="days">00</div>
+          <div class="count-label">يوم</div>
+        </div>
+
+        <div class="count-box">
+          <div class="count-num" id="hours">00</div>
+          <div class="count-label">ساعة</div>
+        </div>
+
+        <div class="count-box">
+          <div class="count-num" id="minutes">00</div>
+          <div class="count-label">دقيقة</div>
+        </div>
+
+        <div class="count-box">
+          <div class="count-num" id="seconds">00</div>
+          <div class="count-label">ثانية</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- موقع القاعة -->
+  <section id="location">
+    <div class="card">
+
+      <div class="kicker">مكان الاحتفال</div>
+
+      <h2 class="section-title">
+        قاعة شهرزاد
+      </h2>
+
+      <p class="note">
+        يسعدنا استقبالكم ومشاركتنا أجمل ليالي العمر.
+      </p>
+
+      <a
+        class="btn"
+        href="https://maps.app.goo.gl/x9mnsgJQBKy8U9pY7?g_st=aw"
+        target="_blank"
+        rel="noopener"
+      >
+        📍 فتح الموقع على خرائط Google
+      </a>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- القائمة السفلية -->
+<nav class="bottom-nav">
+
+  <a href="#top">⌂<br>الرئيسية</a>
+
+  <a href="#verse">❖<br>الدعوة</a>
+
+  <a href="#date">📅<br>الموعد</a>
+
+  <a href="#location">📍<br>الموقع</a>
+
+</nav>
+
+<script>
+const openButton = document.getElementById('openInvitation');
+const envelope = document.getElementById('envelope');
+const audio = document.getElementById('weddingAudio');
+const musicToggle = document.getElementById('music-toggle');
+
+/* فتح الظرف وتشغيل الزفة */
+openButton.addEventListener('click', () => {
+
+  audio.currentTime = 0;
+
+  const playPromise = audio.play();
+
+  musicToggle.style.display = 'flex';
+
+  if (playPromise && typeof playPromise.then === 'function') {
+
+    playPromise.then(() => {
+      musicToggle.textContent = '🔊';
+    }).catch(() => {
+      musicToggle.textContent = '🔇';
+    });
+
+  }
+
+  envelope.classList.add('hide');
+
+});
+
+/* التحكم في الموسيقى */
+musicToggle.addEventListener('click', () => {
+
+  if (audio.paused) {
+
+    audio.play()
+      .then(() => musicToggle.textContent = '🔊')
+      .catch(() => musicToggle.textContent = '🔇');
+
+  } else {
+
+    audio.pause();
+    musicToggle.textContent = '🔇';
+
+  }
+
+});
+
+/* العد التنازلي */
+const targetDate = new Date('2027-01-01T19:00:00+02:00').getTime();
+
+function updateCountdown() {
+
+  const diff = Math.max(0, targetDate - Date.now());
+
+  document.getElementById('days').textContent =
+    String(Math.floor(diff / 86400000)).padStart(2, '0');
+
+  document.getElementById('hours').textContent =
+    String(Math.floor(diff / 3600000 % 24)).padStart(2, '0');
+
+  document.getElementById('minutes').textContent =
+    String(Math.floor(diff / 60000 % 60)).padStart(2, '0');
+
+  document.getElementById('seconds').textContent =
+    String(Math.floor(diff / 1000 % 60)).padStart(2, '0');
+
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
